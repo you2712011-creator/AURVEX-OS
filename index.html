@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>AURVEX OS</title>
+
+<style>
+:root {
+  --accent: #73caff;
+  --gold: #d9b76b;
+  --glass: rgba(16,25,42,.76);
+  --border: rgba(255,255,255,.12);
+  --text: #f3f7ff;
+  --muted: #a7b4c8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #080d18;
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  color: inherit;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* BOOT SCREEN */
+
+#bootScreen {
+  background:
+    radial-gradient(ellipse at 50% 45%, #173b64 0%, #0b1729 38%, #050912 85%);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.logo {
+  width: 110px;
+  height: 110px;
+  border: 2px solid rgba(115,202,255,.8);
+  border-radius: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+  color: var(--accent);
+  box-shadow: 0 0 60px rgba(67,174,255,.35);
+  animation: logoAppear 1.4s ease;
+}
+
+.boot-title {
+  margin-top: 25px;
+  font-size: 29px;
+  letter-spacing: 8px;
+  font-weight: 700;
+}
+
+.boot-subtitle {
+  color: var(--muted);
+  margin-top: 10px;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.boot-progress {
+  width: 220px;
+  height: 3px;
+  background: #26364c;
+  margin-top: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.boot-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  animation: loading 3s linear forwards;
+}
+
+@keyframes loading {
+  to { width: 100%; }
+}
+
+@keyframes logoAppear {
+  from { opacity: 0; transform: scale(.5) rotate(-90deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* ACCOUNT SCREEN */
+
+#accountScreen {
+  background:
+    radial-gradient(circle at 70% 30%, #183d65, transparent 35%),
+    linear-gradient(135deg,#07101e,#101d31,#080d18);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 900;
+}
+
+.account-card {
+  width: min(420px,100%);
+  padding: 35px;
+  background: rgba(12,22,39,.78);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 30px 100px #0008;
+}
+
+.account-brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.account-brand .symbol {
+  color: var(--accent);
+  font-size: 45px;
+}
+
+.account-brand h1 {
+  letter-spacing: 5px;
+  margin-top: 10px;
+}
+
+.account-brand p {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.account-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.primary-btn, .secondary-btn {
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  transition: .2s;
+}
+
+.primary-btn {
+  background: linear-gradient(110deg,#238bd2,#54b7ed);
+  color: #06111f;
+  font-weight: 700;
+  border: 0;
+}
+
+.secondary-btn {
+  background: rgba(255,255,255,.05);
+}
+
+.primary-btn:hover, .secondary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.account-form {
+  display: none;
+  margin-top: 22px;
+}
+
+.account-form.active {
+  display: block;
+}
+
+.account-form label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.account-form input {
+  width: 100%;
+  padding: 13px;
+  color: white;
+  background: #101d30;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+
+.account-form input:focus {
+  border-color: var(--accent);
+}
+
+.account-form button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.back-btn {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  margin-top: 15px;
+}
+
+.account-message {
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* DESKTOP */
+
+#desktopScreen {
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 70% 25%,#16416b 0%,transparent 38%),
+    radial-gradient(ellipse at 20% 80%,#172b49 0%,transparent 40%),
+    linear-gradient(135deg,#07101e,#0c1425 55%,#070b14);
+}
+
+#desktopScreen.active {
+  display: flex;
+}
+
+.topbar {
+  height: 42px;
+  flex-shrink: 0;
+  background: rgba(7,13,24,.55);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 17px;
+  font-size: 12px;
+}
+
+.top-left, .top-right {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.brand-mini {
+  color: var(--accent);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.desktop-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.desktop-icons {
+  position: absolute;
+  top: 25px;
+  left: 20px;
+  display: grid;
+  gap: 22px;
+}
+
+.desktop-icon {
+  width: 75px;
+  text-align: center;
+  padding: 8px 3px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.desktop-icon:hover {
+  background: #ffffff15;
+  border-color: var(--border);
+}
+
+.desktop-icon span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 7px;
+}
+
+.desktop-icon small {
+  font-size: 11px;
+}
+
+/* DOCK */
+
+.dock {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 20px;
+  background: rgba(10,19,34,.76);
+  backdrop-filter: blur(25px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 40px #0005;
+  max-width: calc(100% - 20px);
+}
+
+.dock button {
+  width: 43px;
+  height: 43px;
+  border: 0;
+  border-radius: 13px;
+  background: #ffffff10;
+  font-size: 23px;
+  transition: .2s;
+}
+
+.dock button:hover {
+  transform: translateY(-7px) scale(1.1);
+  background: #ffffff22;
+}
+
+/* START MENU */
+
+.start-menu {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(15px);
+  width: min(390px,calc(100% - 25px));
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(12,22,39,.94);
+  backdrop-filter: blur(30px);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 80px #0008;
+  opacity: 0;
+  visibility: hidden;
+  transition: .2s;
+  z-index: 200;
+}
+
+.start-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.start-menu h2 {
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.start-search {
+  width: 100%;
+  padding: 12px;
+  background: #ffffff0b;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.start-apps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.start-apps button {
+  border: 0;
+  background: #ffffff09;
+  border-radius: 12px;
+  padding: 13px 5px;
+  font-size: 12px;
+}
+
+.start-apps button span {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 7px;
+}
+
+/* WINDOWS */
+
+.app-window {
+  position: absolute;
+  width: min(650px,90%);
+  height: min(430px,75%);
+  top: 12%;
+  left: 20%;
+  background: rgba(12,21,36,.96);
+  border: 1px solid rgba(115,202,255,.25);
+  border-radius: 15px;
+  box-shadow: 0 25px 80px #0009;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  resize: both;
+  min-width: 250px;
+  min-height: 180px;
+}
+
+.window-titlebar {
+  height: 42px;
+  flex-shrink: 0;
+  background: #ffffff0b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  cursor: move;
+  border-bottom: 1px solid var(--border);
+}
+
+.window-controls {
+  display: flex;
+  gap: 7px;
+}
+
+.window-controls button {
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 7px;
+  background: #ffffff12;
+}
+
+.window-body {
+  flex: 1;
+  overflow: auto;
+  padding: 20px;
+}
+
+.window-body h2 {
+  margin-bottom: 12px;
+}
+
+.window-body p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.browser-placeholder {
+  margin-top: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.browser-placeholder input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: #0a1321;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.browser-placeholder button {
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #238bd2;
+  color: white;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+  .topbar { padding: 0 9px; }
+  .top-right { gap: 8px; }
+  .desktop-icons {
+    grid-template-columns: repeat(3,75px);
+    gap: 10px;
+  }
+  .dock { gap: 5px; padding: 8px; }
+  .dock button { width: 37px; height: 37px; font-size: 19px; }
+  .app-window { left: 5%; top: 12%; width: 90%; height: 65%; }
+  .account-card { padding: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BOOT -->
+
+<section class="screen active" id="bootScreen">
+  <div class="logo">◈</div>
+  <h1 class="boot-title">AURVEX</h1>
+  <p class="boot-subtitle">A UNIVERSE OF YOUR OWN</p>
+  <div class="boot-progress"><span></span></div>
+</section>
+
+<!-- ACCOUNT -->
+
+<section class="screen" id="accountScreen">
+  <div class="account-card">
+
+    <div class="account-brand">
+      <div class="symbol">◈</div>
+      <h1>AURVEX OS</h1>
+      <p>A Universe of Your Own.</p>
+    </div>
+
+    <div id="accountChoices" class="account-actions">
+      <button class="primary-btn" id="showCreate">Create New Account</button>
+      <button class="secondary-btn" id="showImport">Import Existing Account</button>
+    </div>
+
+    <form class="account-form" id="createForm">
+      <label for="accountName">Account name</label>
+      <input id="accountName" required maxlength="40" placeholder="Your name">
+
+      <label for="accountPassword">Password</label>
+      <input id="accountPassword" type="password" required minlength="8" placeholder="At least 8 characters">
+
+      <button class="primary-btn" type="submit">Create Account</button>
+      <button class="back-btn" type="button" id="backCreate">← Back</button>
+      <p class="account-message" id="createMessage"></p>
+    </form>
+
+    <form class="account-form" id="importForm">
+      <label for="accountFile">Select your AURVEX account file</label>
+      <input id="accountFile" type="file" accept=".aurdata" required>
+
+      <label for="importPassword">Account password</label>
+      <input id="importPassword" type="password" required placeholder="Enter password">
+
+      <button class="primary-btn" type="submit">Import & Sign In</button>
+      <button class="back-btn" type="button" id="backImport">← Back</button>
+      <p class="account-message" id="importMessage"></p>
+    </form>
+
+  </div>
+</section>
+
+<!-- DESKTOP -->
+
+<section class="screen" id="desktopScreen">
+
+  <header class="topbar">
+    <div class="top-left">
+      <span class="brand-mini">AURVEX</span>
+      <span id="topUser">User</span>
+    </div>
+    <div class="top-right">
+      <span>◉</span>
+      <span>◖</span>
+      <span id="clock">00:00</span>
+    </div>
+  </header>
+
+  <main class="desktop-area" id="desktopArea">
+
+    <div class="desktop-icons">
+      <button class="desktop-icon" data-app="File Manager">
+        <span>📁</span><small>File Manager</small>
+      </button>
+      <button class="desktop-icon" data-app="Browser">
+        <span>🌐</span><small>Browser</small>
+      </button>
+      <button class="desktop-icon" data-app="Study Suite">
+        <span>📚</span><small>Study Suite</small>
+      </button>
+      <button class="desktop-icon" data-app="Settings">
+        <span>⚙️</span><small>Settings</small>
+      </button>
+    </div>
+
+    <div class="start-menu" id="startMenu">
+      <h2>Welcome to AURVEX</h2>
+      <input class="start-search" id="startSearch" placeholder="Search applications...">
+      <div class="start-apps">
+        <button data-app="Browser"><span>🌐</span>Browser</button>
+        <button data-app="File Manager"><span>📁</span>Files</button>
+        <button data-app="Study Suite"><span>📚</span>Study</button>
+        <button data-app="Settings"><span>⚙️</span>Settings</button>
+        <button data-app="Calculator"><span>🧮</span>Calculator</button>
+        <button data-app="Notes"><span>📝</span>Notes</button>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button id="startButton" title="Start Menu">◈</button>
+      <button data-app="Browser" title="Browser">🌐</button>
+      <button data-app="File Manager" title="File Manager">📁</button>
+      <button data-app="Study Suite" title="Study Suite">📚</button>
+      <button data-app="Settings" title="Settings">⚙️</button>
+    </div>
+
+  </main>
+</section>
+
+<script>
+/* AURVEX OS CORE - INITIAL FOUNDATION */
+
+const bootScreen = document.getElementById("bootScreen");
+const accountScreen = document.getElementById("accountScreen");
+const desktopScreen = document.getElementById("desktopScreen");
+
+let currentUser = null;
+let highestZ = 10;
+
+function showScreen(screen) {
+  [bootScreen, accountScreen, desktopScreen].forEach(s => {
+    s.classList.remove("active");
+  });
+  screen.classList.add("active");
+}
+
+/* BOOT SEQUENCE */
+
+setTimeout(() => {
+  showScreen(accountScreen);
+}, 3500);
+
+/* ACCOUNT FORMS */
+
+const choices = document.getElementById("accountChoices");
+const createForm = document.getElementById("createForm");
+const importForm = document.getElementById("importForm");
+
+document.getElementById("showCreate").onclick = () => {
+  choices.style.display = "none";
+  createForm.classList.add("active");
+};
+
+document.getElementById("showImport").onclick = () => {
+  choices.style.display = "none";
+  importForm.classList.add("active");
+};
+
+function backToChoices() {
+  createForm.classList.remove("active");
+  importForm.classList.remove("active");
+  choices.style.display = "grid";
+}
+
+document.getElementById("backCreate").onclick = backToChoices;
+document.getElementById("backImport").onclick = backToChoices;
+
+/*
+  Temporary local account foundation.
+  Secure .aurdata encryption and password verification
+  will be implemented in the dedicated account/data engine.
+*/
+
+createForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = document.getElementById("accountName").value.trim();
+  const password = document.getElementById("accountPassword").value;
+
+  if (!name || password.length < 8) return;
+
+  currentUser = { name };
+
+  document.getElementById("createMessage").textContent =
+    "Account interface created. The secure account-file engine will be connected in a later module.";
+
+  enterDesktop();
+});
+
+importForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  document.getElementById("importMessage").textContent =
+    "The .aurdata import engine is not connected yet. This will be enabled when the secure Data Engine is added.";
+});
+
+/* DESKTOP */
+
+function enterDesktop() {
+  document.getElementById("topUser").textContent =
+    currentUser?.name || "User";
+
+  showScreen(desktopScreen);
+  updateClock();
+}
+
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+}
+
+setInterval(updateClock, 1000);
+
+/* START MENU */
+
+const startMenu = document.getElementById("startMenu");
+
+document.getElementById("startButton").onclick = () => {
+  startMenu.classList.toggle("open");
+};
+
+document.addEventListener("click", event => {
+  if (
+    !startMenu.contains(event.target) &&
+    event.target.id !== "startButton"
+  ) {
+    startMenu.classList.remove("open");
+  }
+});
+
+/* APPLICATION WINDOWS - INITIAL SHELL */
+
+function openApp(name) {
+  startMenu.classList.remove("open");
+
+  const existing = [...document.querySelectorAll(".app-window")]
+    .find(win => win.dataset.app === name);
+
+  if (existing) {
+    existing.style.display = "flex";
+    existing.style.zIndex = ++highestZ;
+    return;
+  }
+
+  const win = document.createElement("section");
+  win.className = "app-window";
+  win.dataset.app = name;
+  win.style.zIndex = ++highestZ;
+
+  let content = `
+    <h2>${escapeHTML(name)}</h2>
+    <p>This AURVEX application will be connected to its dedicated module.</p>
+  `;
+
+  if (name === "Browser") {
+    content = `
+      <h2>AURVEX Browser</h2>
+      <p>The integrated browser module will be connected here.</p>
+      <div class="browser-placeholder">
+        <input id="browserAddress" placeholder="Search Google or enter a website">
+        <button id="browserGo">Go</button>
+      </div>
+      <p id="browserNotice" style="margin-top:15px">
+        Browser engine is not connected yet.
+      </p>
+    `;
+  }
+
+  win.innerHTML = `
+    <div class="window-titlebar">
+      <strong>${escapeHTML(name)}</strong>
+      <div class="window-controls">
+        <button data-action="minimize">−</button>
+        <button data-action="maximize">□</button>
+        <button data-action="close">×</button>
+      </div>
+    </div>
+    <div class="window-body">${content}</div>
+  `;
+
+  document.getElementById("desktopArea").appendChild(win);
+
+  win.addEventListener("mousedown", () => {
+    win.style.zIndex = ++highestZ;
+  });
+
+  const titlebar = win.querySelector(".window-titlebar");
+
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  titlebar.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+
+    dragging = true;
+    offsetX = event.clientX - win.offsetLeft;
+    offsetY = event.clientY - win.offsetTop;
+
+    titlebar.setPointerCapture(event.pointerId);
+  });
+
+  titlebar.addEventListener("pointermove", event => {
+    if (!dragging) return;
+
+    win.style.left = Math.max(
+      0,
+      Math.min(
+        event.clientX - offsetX,
+        window.innerWidth - 120
+      )
+    ) + "px";
+
+    win.style.top = Math.max(
+      42,
+      Math.min(
+        event.clientY - offsetY,
+        window.innerHeight - 100
+      )
+    ) + "px";
+  });
+
+  titlebar.addEventListener("pointerup", () => {
+    dragging = false;
+  });
+
+  win.querySelectorAll("[data-action]").forEach(button => {
+    button.onclick = () => {
+      const action = button.dataset.action;
+
+      if (action === "close") {
+        win.remove();
+      }
+
+      if (action === "minimize") {
+        win.style.display = "none";
+      }
+
+      if (action === "maximize") {
+        if (win.dataset.maximized === "true") {
+          win.style.width = win.dataset.oldWidth;
+          win.style.height = win.dataset.oldHeight;
+          win.style.left = win.dataset.oldLeft;
+          win.style.top = win.dataset.oldTop;
+          win.dataset.maximized = "false";
+        } else {
+          win.dataset.oldWidth = win.style.width || win.offsetWidth + "px";
+          win.dataset.oldHeight = win.style.height || win.offsetHeight + "px";
+          win.dataset.oldLeft = win.style.left || win.offsetLeft + "px";
+          win.dataset.oldTop = win.style.top || win.offsetTop + "px";
+
+          win.style.left = "0";
+          win.style.top = "0";
+          win.style.width = "100%";
+          win.style.height = "100%";
+          win.dataset.maximized = "true";
+        }
+      }
+    };
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+document.querySelectorAll("[data-app]").forEach(button => {
+  button.addEventListener("click", () => {
+    openApp(button.dataset.app);
+  });
+});
+
+document.getElementById("startSearch").addEventListener("input", event => {
+  const query = event.target.value.toLowerCase();
+
+  document.querySelectorAll(".start-apps button").forEach(button => {
+    button.style.display =
+      button.textContent.toLowerCase().includes(query)
+        ? ""
+        : "none";
+  });
+});
+
+/* KEYBOARD SHORTCUT */
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    startMenu.classList.remove("open");
+  }
+});
+</script>
+
+</body>
+</html>
