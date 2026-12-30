@@ -1,0 +1,89 @@
+${ 
+  =====================================================
+  الدليل الشامل لجميع أوامر ودوال لغة Axon (.ax)
+  =====================================================
+};
+
+/$ 1. التعليقات (Comments)
+/$ تعليق سطر واحد يبدأ بـ /$
+${ تعليق متعدد الأسطر يبدأ بـ ${ وينتهي بـ }; };
+
+/$ 2. المتغيرات والثوابت (Variables & Constants)
+/$ الأنواع: ny (صحيح) | fy (عشري) | ty (نص) | ray (قائمة) | fly | my
+vae ny age $ 20;
+vae fy price $ 15.5;
+vae ty lang $ "Axon";
+vae ray items $ [10, 20, 30];
+
+age $ 25; /$ تعديل قيمة متغير موجود
+
+nae fy pi $ 3.14; /$ ثابت لا يمكن تعديله (nae)
+nae ty version $ "1.0";
+
+/$ 3. العمليات الحسابية والمنطقية (Operators)
+vae ny calc $ (10 + 5) * 2 - 4 / 2;
+vae ny hex_num $ 0x1A;
+vae ny check $ (calc >= 20) == true;
+vae ny flag $ false;
+
+/$ 4. الجمل الشرطية (if / elif / else)
+if (age >= 25) {
+    print("Adult");
+} elif (age >= 18) {
+    print("Youth");
+} else {
+    print("Minor");
+};
+
+/$ 5. الحلقات التكرارية (while & for) والتحكم (stop / next)
+vae ny count $ 0;
+while (count < 5) {
+    count $ count + 1;
+    if (count == 2) {
+        next; /$ تخطي اللفة (continue)
+    };
+    if (count == 4) {
+        stop; /$ إيقاف الحلقة (break)
+    };
+    print("While count:", count);
+};
+
+/$ حلقة بنطاق أرقام (تطبع من 1 إلى 5)
+for (i in 1..6) {
+    print("Range i:", i);
+};
+
+/$ حلقة على عناصر قائمة
+for (item in items) {
+    print("List item:", item);
+};
+
+/$ 6. الدوال (Functions) والاستدعاء
+fun add(ny a, ny b) {
+    vae ny res $ a + b;
+    return res;
+};
+
+vae ny sum_res $ add(10, 15);
+print("Sum:", sum_res);
+
+/$ 7. التعامل مع القوائم والنصوص (Lists & Strings)
+vae ny length $ len(items);
+push(items, 40);
+vae ny first_item $ items[0];
+
+/$ 8. الدوال الجاهزة في اللغة (Built-in Functions)
+print("Hello", lang, 123);      /$ الطباعة
+vae ny d $ is_digit("5");       /$ فحص هل الحرف رقم (true)
+vae ny a $ is_alpha("A");       /$ فحص هل الحرف أبجدي (true)
+vae ny code $ ascii("A");       /$ تحويل الحرف لرقم ASCII
+
+/$ 9. التعامل مع الملفات والبايتات (تعمل على جهازك محلياً)
+/$ imp math_lib;                              /$ استدعاء مكتبة خارجية math_lib.ax
+/$ vae ty content $ read_file("input.txt");   /$ قراءة ملف نصي
+/$ write_file("output.txt", "Saved data");    /$ كتابة ملف نصي
+/$ write_bytes("app.bin", [72, 105]);         /$ كتابة بايتات خام
+
+/$ 10. المؤشرات (Pointers - مدعومة في الـ Parser)
+/$ vae ny ptr $ @age;
+/$ *ptr $ 30;
